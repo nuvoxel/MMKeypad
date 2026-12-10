@@ -1,0 +1,15 @@
+{
+  "$schema": "https://nuvoxel.com/schemas/build.v1.json",
+  "schema": 1,
+  "name": "In-wall keypad",
+  "summary": "A media keypad for Control4 and Home Assistant, with live album art, transport, volume, sources, announcements and two-way intercom.",
+  "license": "Apache-2.0",
+  "status": "Open source, kit coming",
+  "tags": ["home automation", "control4", "home assistant", "audio"],
+  "models": [
+    "print/T3_RemovalTool/T3_RemovalTool_1p2mm.stl",
+    "print/T3_RemovalTool/T3_RemovalTool_1p6mm.stl",
+    "print/T3_RemovalTool/T3_RemovalTool.dxf"
+  ],
+  "youtube": { "channel": "https://www.youtube.com/@nuvoxel", "videos": [] }
+}
