@@ -163,6 +163,10 @@ redistribute:
   driving a Director over SOAP and SSH. What was sent and what came back is
   documented; how we reach that particular box is not.
 
+## Secret scanning
+
+Every push and pull request runs gitleaks and detect-secrets over the repository, and trivy for known-vulnerable dependencies (`.github/workflows/security.yml`). Run the same secret checks before each commit with `pre-commit install` (see `.pre-commit-config.yaml`). Known false positives, such as the test keys, are listed in `.gitleaksignore` and `.secrets.baseline`.
+
 ## Licensing
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the
