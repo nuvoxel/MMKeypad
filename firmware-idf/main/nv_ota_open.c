@@ -4,7 +4,7 @@
  * The on-screen picker and the driver's Update Firmware hand us an asset URL,
  *   https://github.com/nuvoxel/MMKeypad/releases/download/<tag>/<image>-<ver>.bin
  * Releases from 2026.12 on carry a manifest.json (github.com/nuvoxel/nv-update):
- * for those we read the tag's manifest, check its signature (official or not,
+ * for those we read the tag's manifest, check its signature (labelled NuVoxel, Community or Unsigned,
  * logged; never refused), and install the build for this image with its sha256
  * checked as it streams in. Older releases have no manifest: for those we fall
  * back to the plain esp_https_ota download this file always did, so rolling back
@@ -104,8 +104,7 @@ nv_err_t nv_ota_apply(const char *url, const char *sha256)
     nv_release_t rel;
     nv_update_err_t err = {0};
     if (nv_update_check(tag, &rel, &err)) {
-      ESP_LOGW(TAG, "installing %s (%s release, sha256 %.16s...)", rel.version,
-               rel.signed_official ? "official" : "UNOFFICIAL", rel.sha256);
+      ESP_LOGW(TAG, "installing %s (%s, sha256 %.16s...)", rel.version, rel.label, rel.sha256);
       if (!nv_update_install(&rel, true, &err)) {
         ESP_LOGE(TAG, "install failed (%s): %s", err.code, err.msg);
         return NV_ERR_HTTP;
