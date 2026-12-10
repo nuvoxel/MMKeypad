@@ -20,6 +20,10 @@ expected=(
   # stamped inside. NuVoxelKeypadIntercom.c4z is deliberately NOT published: it
   # packages Control4's SDK templates, which are not ours to distribute.
   "NuVoxelKeypad.c4z"
+  # nv_update's release manifest and its signature (firmware from 2026.12 reads
+  # these first; see OTA.md). Checked below with nv-release when it is available.
+  "manifest.json"
+  "manifest.json.sig"
 )
 
 assets="$(gh release view "$tag" --repo "$repo" --json assets --jq '.assets[].name')"
@@ -40,3 +44,16 @@ if [ "${#missing[@]}" -gt 0 ]; then
 fi
 
 echo "verify-release: $tag has all ${#expected[@]} expected assets"
+
+# The manifest's hashes, sizes and signature, against the published files.
+nvr="${NV_RELEASE:-$HOME/git/nv-update/tools/nv-release}"
+pub="${NV_RELEASE_PUBKEY:-$(dirname "$0")/../firmware-idf/main/release_key.pem}"
+if [ -x "$nvr" ]; then
+  tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+  gh release download "$tag" --repo "$repo" --dir "$tmp" \
+    --pattern 'manifest.json' --pattern 'manifest.json.sig' \
+    --pattern 'mmk-poe-*.bin' --pattern 'mmk-nano-*.bin' --pattern 'mmk-ws43-*.bin'
+  if [ -f "$pub" ]; then "$nvr" verify --pubkey "$pub" "$tmp"; else "$nvr" verify "$tmp"; fi
+else
+  echo "verify-release: nv-release not found ($nvr); manifest not checked" >&2
+fi
