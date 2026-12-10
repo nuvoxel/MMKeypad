@@ -133,4 +133,4 @@ dependencies:
   # rollback (nv_ota_open.c). Pinned to a commit.
   nv_update:
     git: https://github.com/nuvoxel/nv-update.git
-    version: 8e710815803f9da585fccc4a39130408e9e744f9
+    version: 8e710815803f9da585fccc4a39130408e9e744f9  # pragma: allowlist secret (a git commit, not a secret)
