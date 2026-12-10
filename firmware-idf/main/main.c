@@ -9,6 +9,7 @@
 #include "sddp.h"
 #include "board.h"
 #include "device.h"  // device identity + manifest
+#include "nuvoxel_device.h"   // nv_ota_init / nv_ota_mark_up (updates)
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "esp_netif.h"
@@ -234,6 +235,9 @@ void app_main(void)
 
     // Device identity (local): a stable id from the device MAC.
     device_init();
+#ifndef MMK_BOARD_T3
+    nv_ota_init();          // firmware updates (nv_update); verifies a new image's first boot
+#endif
 
 #if MMK_HAS_DISPLAY
     // Display init probes the panel — on the DSI boards the vendor BSP READS the
@@ -395,6 +399,9 @@ void app_main(void)
         .on_comfort = on_net_comfort,
     };
     net_start(6700, &cb);
+#ifndef MMK_BOARD_T3
+    nv_ota_mark_up();       // network and :6700 are up: a new image can be kept
+#endif
     sddp_start(6700);
 
     // Start device services (open build: a no-op).

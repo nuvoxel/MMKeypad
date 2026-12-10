@@ -1,7 +1,8 @@
 # MMKeypad firmware updates
 
-The open firmware talks to no online service, so there is no cloud check-in,
-manifest, or auto-update policy. Firmware reaches a device three ways:
+The open firmware talks to no online service, so there is no cloud check-in or
+auto-update policy: GitHub Releases is the only source, and nothing installs
+unless someone asks. Firmware reaches a device three ways:
 
 1. **On-screen, from GitHub Releases** — the primary path, on every board
    including the T3.
@@ -13,7 +14,7 @@ manifest, or auto-update policy. Firmware reaches a device three ways:
 On the panel: **Settings → Check for update**. The keypad queries this project's
 GitHub Releases, lists the assets published for **the image it runs**
 (`device_fw_image_id()` → `mmk-poe` / `mmk-nano` / `mmk-ws43` / `mmk-t3`), and installs the one you pick — it downloads the asset over HTTPS, writes it to the inactive
-OTA partition (`esp_https_ota`), and restarts into it. The running version is
+OTA partition (through nv_update, checked against the release manifest; see below), and restarts into it. The running version is
 marked *installed* in the list.
 
 Implementation: [`firmware-idf/main/fwupdate.c`](firmware-idf/main/fwupdate.c)
@@ -37,6 +38,23 @@ why the asset name convention below is load-bearing and why
 `tools/verify-release.sh` is mandatory: a release missing a SKU's asset still
 shows up in that SKU's picker, and fails at download instead.
 
+## Release manifest and signature (firmware from 2026.12)
+
+Every release from 2026.12 on also carries `manifest.json` and
+`manifest.json.sig`, made by NuVoxel's shared updater tooling
+([nv-update](https://github.com/nuvoxel/nv-update), `tools/nv-release`). The
+manifest lists each image with its sha256 and size; the signature is ECDSA P-256
+over the manifest's exact bytes, with NuVoxel's release key
+(`firmware-idf/main/release_key.h`, `.pem`).
+
+Firmware that has nv_update (`firmware-idf/main/nv_ota_open.c`) installs a
+picked release like this: read that tag's `manifest.json` and signature, log the
+release as *official* or *unofficial* (it never refuses an unsigned one: a fork's
+build or your own still installs), then stream the image into the spare slot,
+checking its sha256 as it arrives. A release with **no** manifest (everything
+before 2026.12) installs the old way, so picking an old version to roll back keeps
+working. The list in the picker still comes from the feed, as above.
+
 ## Publishing a release
 
 Build the image for each SKU and attach them to a GitHub Release named for the
@@ -47,7 +65,6 @@ version. The asset name is load-bearing (the on-screen picker filters by
 cd firmware-idf
 VER=2026.08.24.001
 for b in poe nano ws43; do MMK_RELEASE=1 ./board.sh $b build; done
-# rename each build.<board>.rel/mmkeypad_idf.bin to mmk-<sku>-$VER.bin
 
 # The T3 is a SEPARATE tree and a different artifact — easy to forget, and a
 # release without it silently leaves every T3 with nothing to install (its
@@ -61,11 +78,21 @@ cd ../firmware-linux-t3/lvgl-app && make && cd .. && make bundle
 # packages Control4's SDK templates.
 (cd ../driver-keypad && ./build.sh)   # -> NuVoxelKeypad.c4z
 
-gh release create v$VER --repo nuvoxel/MMKeypad --target main \
-  mmk-poe-$VER.bin mmk-nano-$VER.bin mmk-ws43-$VER.bin \
-  mmk-t3-$VER.tar ../driver-keypad/NuVoxelKeypad.c4z
+# Manifest + signature for the ESP images (names them mmk-<sku>-$VER.bin). The
+# private key never leaves the maintainer's machine. No factory images: an old
+# panel's API fallback matches any "mmk-<sku>-*.bin" and could pick one.
+NVR=~/git/nv-update/tools/nv-release
+$NVR make --out dist --name "MMKeypad" --version $VER \
+  --build image=mmk-poe,chip=ESP32-P4,ota=build.poe.rel/mmkeypad_idf.bin \
+  --build image=mmk-nano,chip=ESP32-P4,ota=build.nano.rel/mmkeypad_idf.bin \
+  --build image=mmk-ws43,chip=ESP32-P4,ota=build.ws43.rel/mmkeypad_idf.bin
+$NVR sign --key ~/.nuvoxel/release-key/private.pem dist
+$NVR verify --pubkey main/release_key.pem dist
 
-tools/verify-release.sh v$VER   # mandatory -- fails loudly if any SKU is missing
+gh release create v$VER --repo nuvoxel/MMKeypad --target main \
+  dist/* ../firmware-linux-t3/build/mmk-t3-$VER.tar ../driver-keypad/NuVoxelKeypad.c4z
+
+tools/verify-release.sh v$VER   # mandatory -- fails loudly if any SKU or the manifest is missing
 ```
 
 **Keep at most ~10 releases published.** Panels on firmware older than
@@ -92,8 +119,10 @@ Version scheme is the shared date-based `YYYY.MM.DD.NNN` + `FW`
 `fw_version()`, so the device reports exactly what the release tag says.
 
 Integrity/authenticity: the download is TLS-authenticated to `github.com` /
-`objects.githubusercontent.com` against the bundled CA roots, and `esp_https_ota`
-validates the image header and app descriptor before it boots. (ESP Secure Boot
+`objects.githubusercontent.com` against the bundled CA roots; the image header and
+app descriptor are checked before anything is erased; and for releases with a
+manifest, the image must match its sha256 and the manifest's signature says
+whether NuVoxel built it. (ESP Secure Boot
 is not enabled in the open build.)
 
 ## Remote updates (from Control4)

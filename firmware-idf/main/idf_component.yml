@@ -127,3 +127,10 @@ dependencies:
       - if: "target in [esp32s3, esp32p4]"
   # On-device AEC / noise-suppression:
   # espressif/esp-sr: "*"
+
+  # ── Firmware updates ─────────────────────────────────────────────────────────
+  # NuVoxel's shared updater: release manifest, sha256, signed official builds,
+  # rollback (nv_ota_open.c). Pinned to a commit.
+  nv_update:
+    git: https://github.com/nuvoxel/nv-update.git
+    version: dbe85a26359d790eb5056566cb31e4ab15e0212c
