@@ -44,6 +44,14 @@ nv_err_t nv_identity_init(nv_identity_t *out);
  * swap on the T3 (nv_ota_t3.c). Restarts into the new image on success. */
 nv_err_t nv_ota_apply(const char *url, const char *sha256);
 
+#ifndef MMK_BOARD_T3
+/* ESP only (nv_ota_open.c, nv_update): set up the updater at boot (and, on a
+ * bootloader with rollback, start verifying a freshly installed image), and tell it
+ * the panel is up so that image can be kept. */
+void nv_ota_init(void);
+void nv_ota_mark_up(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
