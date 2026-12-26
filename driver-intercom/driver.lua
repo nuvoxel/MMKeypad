@@ -393,10 +393,10 @@ function RefreshDoorStations()
   -- list of MEMBERS. Two kinds of callable target live here:
   --   * the GROUP itself (Everyone / call groups) — dialing its name broadcasts (RING_ALL;
   --     it has a sipAOR like Everyone@director);
-  --   * MOBILE USERS ("Intercom Anywhere": Mike, Lorena, ...) that are group members — each is
-  --     individually callable, but by its <user> (the SIP username, e.g. mike.delucafamily.org),
+  --   * MOBILE USERS ("Intercom Anywhere": Alex, Sam, ...) that are group members — each is
+  --     individually callable, but by its <user> (the SIP username, e.g. alex.example.org),
   --     NOT its display <name>. (The old greedy <name> scan grabbed member display names and
-  --     dialed them as groups -> sip:Mike@director -> 404.)
+  --     dialed them as groups -> sip:Alex@director -> 404.)
   local groups, mobiles = {}, {}
   local okg, glist = pcall(function() return C4:SendUIRequest(pid, "GET_GROUP_LIST", {}) end)
   if okg and type(glist) == "string" then

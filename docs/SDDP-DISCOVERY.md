@@ -1,5 +1,11 @@
 # Keypad discovery + OTA robustness — design note
 
+> **Historical note.** This was written while MMKeypad still had a hosted backend.
+> The "cloud roster" flow, the `driver-agent`, and the `/api/v1/...` routes it
+> describes were removed when the project went open source: the firmware and
+> drivers in this repository talk to no online service. What still applies is the
+> diagnosis and the principle — bind by identity (SDDP + `hello`), not by address.
+
 > Written 2026-07-22 after a live diagnosis: 3 of 5 panels weren't bound to the
 > driver, and the 2 T3s hadn't taken the `2026.07.22.001FW` OTA. Both trace to the
 > same weakness — discovery/OTA that depends on mechanisms that are unreliable on a

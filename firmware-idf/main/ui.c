@@ -3279,14 +3279,14 @@ static lv_obj_t *tileCard(lv_obj_t *p, const char *icon, const char *glyph,
     lv_obj_set_style_text_font(l, nf, 0);
     // Pin the line count: LONG_DOT wraps first and only ellipsises when it runs
     // out of HEIGHT, so a content-sized label just grows extra lines and shoves
-    // the state line out of the tile ("Mike DeLuca's / Station / stream").
+    // the state line out of the tile ("Alex Morgan's / Station / stream").
     // A tile with NO state line gets TWO lines instead of one -- favourites have
-    // no state and long names ("Mike DeLuca's Station"), and with no browse on
+    // no state and long names ("Alex Morgan's Station"), and with no browse on
     // the panel they are the only way to start music, so the name has to be
     // readable. The second line is space the tile already has.
     // Line count: a tile WITH a state line keeps the name to one line; a
     // stateless one (a favourite, an unlit button) may use as many lines as the
-    // tile holds, up to three -- "Mike DeLuca's Station" needs all three at WS43
+    // tile holds, up to three -- "Alex Morgan's Station" needs all three at WS43
     // width, and with no browse on the panel a favourite's name is the only thing
     // identifying it.
     //

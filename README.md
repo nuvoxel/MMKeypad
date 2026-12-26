@@ -14,6 +14,12 @@ boards and a full Control4 T3 panel teardown), the design notes behind the
 decisions, and the Control4 reverse-engineering. All online service calls are removed. 
 Licensed under the **Apache License 2.0** — see [Licensing](#licensing).
 
+**Project page:** [nuvoxel.com/builds/keypad](https://nuvoxel.com/builds/keypad) — the
+build's home on NuVoxel, with its discussion thread. Questions and build logs go in
+[Discussions](https://github.com/nuvoxel/MMKeypad/discussions); see
+[CONTRIBUTING.md](CONTRIBUTING.md) to help out and [SECURITY.md](SECURITY.md) to
+report a vulnerability.
+
 UX inspired by [`esphome-media-player`](https://github.com/jtenniswood/esphome-media-player)
 and [`esphome-intercom`](https://github.com/n-IA-hane/esphome-intercom), as well as Control4 X4.
 
@@ -39,7 +45,8 @@ and [`esphome-intercom`](https://github.com/n-IA-hane/esphome-intercom), as well
 - **[PHASE3-INTERCOM-SIP.md](PHASE3-INTERCOM-SIP.md)** — how the SIP intercom
   endpoint works.
 - **[HA-INTEGRATION.md](HA-INTEGRATION.md)** — a scoped Home Assistant
-  integration path as an alternative to Control4.
+  integration path as an alternative to Control4. **Proposed, not started** —
+  today the keypad works with Control4 only.
 - **[END-TO-END-TEST.md](END-TO-END-TEST.md)** — bring-up checklist.
 
 ### Design notes
@@ -72,7 +79,7 @@ at [its README](reference/control4/README.md).
 
 ```sh
 cd firmware-idf
-./board.sh ws43 build        # or: s3 | poe | nano | matrix
+./board.sh ws43 build        # or: nano | poe | matrix
 ./board.sh ws43 flash monitor
 ```
 
@@ -105,7 +112,7 @@ which):
 
 ```sh
 cd firmware-idf
-./board.sh ws43 flash monitor    # or: s3 | poe | nano | matrix
+./board.sh ws43 flash monitor    # or: nano | poe | matrix
 ```
 
 **Control4 T3 panel** — build and flash the Linux image onto a panel you own; you

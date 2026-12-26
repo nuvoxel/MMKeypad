@@ -245,7 +245,7 @@ that doesn't render a kind or the `on` field ignores it. Tapping a tile sends `f
 with its `id`.
 ```json
 {"t":"favorites","list":[
-  {"id":"70F6945B-...","title":"Mike DeLuca's Station","image":"https://.../1024x1024sr.jpg","kind":"stream"},
+  {"id":"70F6945B-...","title":"Alex Morgan's Station","image":"https://.../1024x1024sr.jpg","kind":"stream"},
   {"id":"8F0FD8C2-...","title":"Electronic Station","image":"https://.../1024x1024sr.jpg","kind":"stream"},
   {"id":"light:2481","title":"Kitchen Pendants","kind":"light","on":true},
   {"id":"shade:2456","title":"Living Room Shades","kind":"shade","on":true},
