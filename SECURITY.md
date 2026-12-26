@@ -22,7 +22,8 @@ Fixes go into the next release. Only the latest
 ## What to keep in mind
 
 MMKeypad is a device for a trusted home network. The keypad listens on TCP
-`:6700` for its Control4 driver and does not authenticate that connection, so
+`:6700` for its Control4 driver. That link is pinned to one controller (see
+*Peer pinning* in [PROTOCOL.md](PROTOCOL.md)) but carries no credentials, so
 do not expose it to the internet or to an untrusted network. The on-screen
 updater labels a release as official or unofficial from its signature but does
 not refuse an unsigned one, so a fork can ship its own builds. Both are design
