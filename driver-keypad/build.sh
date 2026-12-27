@@ -45,9 +45,10 @@ trap 'rm -rf "$STAGE"' EXIT
 cp driver.lua driver.xml json.lua "$STAGE/"
 [[ -d icons ]] && cp -R icons "$STAGE/"
 [[ -d www ]]   && cp -R www   "$STAGE/"
-sed -i '' -E "s/DRIVER_VERSION *= *\"[^\"]*\"/DRIVER_VERSION = \"${DVER}\"/" "$STAGE/driver.lua"
-sed -i '' -E "s#<version>[0-9]+</version>#<version>${IVER}</version>#"      "$STAGE/driver.xml"
-sed -i '' -E "s#<modified>[^<]*</modified>#<modified>${NOW}</modified>#"     "$STAGE/driver.xml"
+sed -i.bak -E "s/DRIVER_VERSION *= *\"[^\"]*\"/DRIVER_VERSION = \"${DVER}\"/" "$STAGE/driver.lua"
+sed -i.bak -E "s#<version>[0-9]+</version>#<version>${IVER}</version>#"      "$STAGE/driver.xml"
+sed -i.bak -E "s#<modified>[^<]*</modified>#<modified>${NOW}</modified>#"     "$STAGE/driver.xml"
+rm -f "$STAGE"/*.bak   # -i.bak, not -i '': the one spelling both GNU and BSD sed accept
 echo "Stamped <modified> = ${NOW} (staged copy)"
 
 # Zip the staged contents (code + assets), excluding dev cruft and the archive.
