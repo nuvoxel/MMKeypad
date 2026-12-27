@@ -28,7 +28,7 @@ middle; Rev E is 60 mm wide and has none. Print one of each part:
 
 **Do not print the Rev E parts for use yet.** No Rev E board has been made, and
 these parts have been checked only on the computer, against the
-[Rev E draft](https://github.com/nuvoxel/poe-backbox/pull/3) of
+[Rev E draft](https://github.com/nuvoxel/poe-backbox/blob/main/docs/REV-E.md) of
 2026-12-27. If that draft changes, they may have to change too.
 
 ## What is here
@@ -92,7 +92,7 @@ its own, so this does not matter for printing.
   1.5 mm, for 5.6 to 5.95 mm depending on the standoffs.
 
 The Rev C case takes the board at its full 64.0 mm width. Rev D, the 62.3 mm
-version in the board's repository, was never fabricated and has no enclosure
+version, was never fabricated and has no enclosure
 files of its own.
 
 ## Status
