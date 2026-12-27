@@ -19,7 +19,8 @@ back of the board**; the back face of the PCB is Z = 0 and the display is at −
 | Standoff 3 | (43.45, −25.00) | 5 mm boss | 0 → +4.45 | Tapped M2.5 |
 | USB-C #1 (native) | (−51.30, 8.60) | on the left edge | −1.2 → +3.2 | Keep clear |
 | USB-C #2 (UART) | (−51.30, −8.60) | on the left edge | −1.2 → +3.2 | Keep clear |
-| ESP32 shield can | not modelled | | 0 → +2.92 | Easy to miss: it is not in most models of this board |
+| ESP32-P4 shield can | (0.0, 6.2) in the STEP's frame | 17.8 × 21.8 | 0 → +2.92 | Height measured; size and position taken from Waveshare's drawing, good to about 1 mm. Easy to miss: it is not in most models of this board |
+| Inductors and FPC connectors | see the STEP | | not measured | Five bodies named "approx" in the STEP: position from the drawing, heights are placeholders (2 to 3 mm) until measured |
 | RTC coin cell | (36.20, −26.75) | | | Marks the pin-1 end of the header |
 | Battery connector | (−25.80, −26.50) | | | Marks the pin-40 end of the header |
 
