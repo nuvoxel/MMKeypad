@@ -15,7 +15,8 @@ what is specific to putting it in a wall.
 
 ## Which files do I need?
 
-The revision is printed on the backbox board. Print one of each part:
+To tell the boards apart: Rev C is 64 mm wide and has a USB-C connector in the
+middle; Rev E is 60 mm wide and has none. Print one of each part:
 
 | Part | Rev C board | Rev E board (**draft**) |
 |---|---|---|
