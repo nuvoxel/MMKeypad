@@ -1,0 +1,44 @@
+name: Something is not working
+description: A keypad, driver or build problem
+labels: [bug]
+body:
+  - type: dropdown
+    id: board
+    attributes:
+      label: Hardware
+      options:
+        - Waveshare ESP32-P4 4.3 in. (ws43)
+        - PoE backbox board
+        - Nano
+        - Control4 T3
+        - Other or not sure
+    validations:
+      required: true
+  - type: input
+    id: fw
+    attributes:
+      label: Firmware version
+      description: Settings on the keypad shows it, for example 2026.12.09.001FW.
+    validations:
+      required: true
+  - type: input
+    id: drv
+    attributes:
+      label: Driver version and Control4 OS
+      description: For example driver 2026.12.09.001DRV on OS 4.1. Leave blank if you use Home Assistant only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Serial log or the driver's Lua output. Remove Wi-Fi names, passwords, serial numbers and anything else from a real installation first.
+      render: text

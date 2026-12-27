@@ -1,0 +1,20 @@
+name: An idea or a request
+description: Something the keypad, a driver or the docs should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you would like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it is for
+      description: The situation you are in tells us more than the feature does.
+  - type: input
+    id: hw
+    attributes:
+      label: Hardware and system
+      description: Which board, and Control4 or Home Assistant.

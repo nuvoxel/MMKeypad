@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A question, or help with a build
+    url: https://github.com/nuvoxel/MMKeypad/discussions
+    about: Ask in Discussions. Issues are for things that are broken or missing.
+  - name: A security problem
+    url: https://github.com/nuvoxel/MMKeypad/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: Chat
+    url: https://discord.gg/w3x7DFJuhD
+    about: The NuVoxel Discord.
