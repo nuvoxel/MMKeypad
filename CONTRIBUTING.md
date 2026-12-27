@@ -3,6 +3,9 @@
 Thanks for helping. MMKeypad is maintained by a small team, and the reason it is
 open is so that people who use it can carry it further than we can alone.
 
+Everyone taking part is expected to follow the
+[code of conduct](CODE_OF_CONDUCT.md).
+
 ## Where things go
 
 - **Questions, build logs, ideas** — [Discussions](https://github.com/nuvoxel/MMKeypad/discussions).
