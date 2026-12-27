@@ -31,6 +31,7 @@ and [`esphome-intercom`](https://github.com/n-IA-hane/esphome-intercom), as well
 | Linux firmware | [`firmware-linux-t3/`](firmware-linux-t3/) | A from-scratch musl/BusyBox Linux + LVGL app for ARM panel hardware, sharing the same UI and protocol code as the ESP build. Includes a **headless simulator** that renders the real UI to PNGs on a desktop. |
 | Keypad driver | [`driver-keypad/`](driver-keypad/) | DriverWorks Lua `.c4z` — multi-proxy: primary `keypad` proxy (now-playing, buttons, LEDs) plus an `intercomproxy` sub-proxy, sharing one device connection. |
 | Intercom driver | [`driver-intercom/`](driver-intercom/) | Standalone intercom endpoint driver. **Requires files from Control4's DriverWorks SDK that are not in this repo** — see [`driver-intercom/README.md`](driver-intercom/README.md). |
+| In-wall enclosure | [`hardware/`](hardware/) | The printed case, light guide, backing plate and wall bracket for the reference panel, with the mechanical reference and header pinout they were designed against. |
 | Removal tool | [`print/T3_RemovalTool/`](print/T3_RemovalTool/) | A printable (or laser-cut) spudger for releasing a T3 panel from its wall bracket — a service aid. OpenSCAD source plus a generator script. Worked well enough, but probably could use a few tweaks if someone has a real one they can measure.|
 | Supported hardware | [`docs/HARDWARE.md`](docs/HARDWARE.md) | The ESP32 boards the firmware targets, with vendor links, plus some UI screenshots at each panel size. |
 | T3 reference | [`reference/t3-control4/`](reference/t3-control4/) | Full teardown of the Control4 T3 touch panel — SoC, audio, display, camera, the two variants, and how to run our firmware on one you own. |
@@ -166,6 +167,9 @@ redistribute:
   [`reference/control4/`](reference/control4/)), but the extracted Control4
   firmware images, APKs, and `/system` contents are not redistributed — supply
   those from a unit you own.
+- **The PoE backbox board's design files.** The enclosure and the mechanical
+  reference for the board are in [`hardware/`](hardware/); its schematic and
+  layout are not.
 - **Our Director access details.** The RE notes reference an internal helper for
   driving a Director over SOAP and SSH. What was sent and what came back is
   documented; how we reach that particular box is not.
