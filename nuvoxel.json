@@ -35,6 +35,10 @@
     {
       "label": "Protocol specification",
       "url": "https://github.com/nuvoxel/MMKeypad/blob/main/PROTOCOL.md"
+    },
+    {
+      "label": "PoE backbox board (KiCad)",
+      "url": "https://github.com/nuvoxel/poe-backbox"
     }
   ],
   "youtube": {

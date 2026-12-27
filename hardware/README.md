@@ -4,7 +4,8 @@ The printed and cut parts for mounting the reference panel in a wall, and the
 mechanical reference they were designed against.
 
 The reference build is the **ws43 stack**: a Waveshare
-ESP32-P4-WIFI6-Touch-LCD-4.3 with NuVoxel's PoE backbox board plugged onto its
+ESP32-P4-WIFI6-Touch-LCD-4.3 with NuVoxel's
+[PoE backbox board](https://github.com/nuvoxel/poe-backbox) plugged onto its
 40-pin back header. The same stack is the basis of the
 [NuVoxel Panel](https://github.com/nuvoxel/panel) (a desk and machine-mounted
 enclosure, in that repository) and the NuVoxel Shelf. This folder holds only
@@ -21,7 +22,9 @@ what is specific to putting it in a wall.
 | [`reference/WS43-J3-PINOUT.md`](reference/WS43-J3-PINOUT.md) | The panel's 40-pin back header, pin by pin, and which pins the backbox board uses. |
 | [`parts.csv`](parts.csv) | The parts list. |
 
-The backbox board's schematic and layout are not in this repository.
+The backbox board itself — KiCad project, fab files, pinout and known issues —
+is in its own repository, [nuvoxel/poe-backbox](https://github.com/nuvoxel/poe-backbox),
+because the keypad, the Panel and the Shelf all use it.
 
 ## Enclosure parts (v21)
 
@@ -52,7 +55,9 @@ Sizes are the bounding boxes of the files. The panel runs portrait.
 - **Board-to-board gap.** The design assumes a 1.0 mm washer on each standoff,
   between the panel and the backbox board, for a 5.45 mm gap.
 
-The case is sized for the Rev C backbox board at its full 64.0 mm width.
+The case is sized for the Rev C backbox board at its full 64.0 mm width. The
+Rev D files in the board's repository are 1.7 mm narrower and were never
+fabricated.
 
 ## Status
 
@@ -61,13 +66,19 @@ checked against measured boards, but treat the first print as a fit sample:
 print the light guide in clear PETG before cutting one. If a dimension is off
 on your parts, open an issue with what you measured.
 
-## Backbox board, Rev C: use current firmware
+## Backbox board, Rev C: read the known issues
 
 On Rev C boards the Ethernet PHY can start in a loopback test mode, which makes
 a managed switch block the port: the link comes up but no traffic passes. The
 firmware clears this at every boot, and has since the 2026.09.03 release. Do
-not run older firmware on a wired Rev C board. The cause is fixed in the board
-design from Rev E.
+not run older firmware on a wired Rev C board.
+
+That is one of several Rev C faults. Others need a hardware fix before the
+stack closes safely: the RJ45's pins must be trimmed and insulated so they clear
+the panel's shield can, and the halo needs a pull-down before the board is
+powered over PoE without a panel. The full list, and what the planned Rev E
+changes, is in the board's
+[KNOWN-ISSUES.md](https://github.com/nuvoxel/poe-backbox/blob/main/docs/KNOWN-ISSUES.md).
 
 ## License
 
