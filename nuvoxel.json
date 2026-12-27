@@ -9,11 +9,11 @@
     "home automation",
     "control4",
     "esp32",
+    "poe",
     "lvgl",
-    "audio",
     "intercom"
   ],
-  "image": "docs/img/ui-ws43-480x800.png",
+  "image": "docs/img/keypad-overview.png",
   "docs": "docs/HARDWARE.md",
   "parts": "hardware/parts.csv",
   "models": [
@@ -55,5 +55,32 @@
   "youtube": {
     "channel": "https://www.youtube.com/@nuvoxel",
     "videos": []
-  }
+  },
+  "firmware": [
+    {
+      "name": "Wall-mount keypad",
+      "board": "Waveshare ESP32-P4 4.3\" (ws43)",
+      "asset": "mmk-ws43-*.bin"
+    },
+    {
+      "name": "10.1\" panel",
+      "board": "Waveshare ESP32-P4-NANO",
+      "asset": "mmk-nano-*.bin"
+    },
+    {
+      "name": "Headless node",
+      "board": "Waveshare ESP32-P4-POE-ETH",
+      "asset": "mmk-poe-*.bin"
+    },
+    {
+      "name": "T3 panel",
+      "board": "Control4 T3 (on-screen update)",
+      "asset": "mmk-t3-*.tar"
+    },
+    {
+      "name": "Keypad driver",
+      "board": "Control4 Composer Pro",
+      "asset": "NuVoxelKeypad.c4z"
+    }
+  ]
 }
