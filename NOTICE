@@ -8,7 +8,7 @@ Apache License, Version 2.0 (see LICENSE).
 Third-party code included in this repository
 --------------------------------------------------------------------------
 
-json.lua  (driver-agent/, driver-keypad/, driver-intercom/)
+json.lua  (driver-keypad/, driver-intercom/)
   Based on rxi/json.lua — https://github.com/rxi/json.lua
   Copyright (c) 2020 rxi. MIT License.
 

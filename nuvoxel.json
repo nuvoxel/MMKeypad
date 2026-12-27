@@ -2,14 +2,20 @@
   "$schema": "https://nuvoxel.com/schemas/build.v1.json",
   "schema": 1,
   "name": "In-wall keypad",
-  "summary": "A media keypad for Control4 and Home Assistant, with live album art, transport, volume, sources, announcements and two-way intercom.",
+  "summary": "MMKeypad: an open-source touchscreen media keypad for Control4, with live album art, transport, volume, sources, favorites and a SIP intercom. Runs on off-the-shelf ESP32 touch panels and the Control4 T3.",
   "license": "Apache-2.0",
   "status": "Open source, kit coming",
-  "tags": ["home automation", "control4", "home assistant", "audio"],
+  "tags": ["home automation", "control4", "esp32", "lvgl", "audio", "intercom"],
+  "image": "docs/img/ui-ws43-480x800.png",
+  "docs": "docs/HARDWARE.md",
   "models": [
     "print/T3_RemovalTool/T3_RemovalTool_1p2mm.stl",
     "print/T3_RemovalTool/T3_RemovalTool_1p6mm.stl",
     "print/T3_RemovalTool/T3_RemovalTool.dxf"
+  ],
+  "links": [
+    { "label": "Firmware and driver releases", "url": "https://github.com/nuvoxel/MMKeypad/releases" },
+    { "label": "Protocol specification", "url": "https://github.com/nuvoxel/MMKeypad/blob/main/PROTOCOL.md" }
   ],
   "youtube": { "channel": "https://www.youtube.com/@nuvoxel", "videos": [] }
 }

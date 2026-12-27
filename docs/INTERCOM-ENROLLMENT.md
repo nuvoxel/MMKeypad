@@ -1,5 +1,11 @@
 # Intercom enrollment — SOLVED (2026-07-21)
 
+> **Historical note.** Parts of this were written while MMKeypad still had a
+> hosted backend. References to entitlement, license tiers, the "agent" driver and
+> `/api/v1/...` routes describe that closed product and no longer apply: the open
+> build has no licensing and no feature gating. The
+> enrollment findings themselves are current.
+
 The SIP intercom now enrolls end-to-end: a rebooted keypad provisions via the
 companion intercom driver and REGISTERs under its **agent-enrolled** identity
 (`MMKeypad_<intercomId>`), verified live on two panels (3360, 3366)

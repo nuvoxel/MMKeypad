@@ -53,7 +53,7 @@ its **own** I2C bus (GPIO7/8 — no touch bus to share) and the NS4150B amp is
 
 Per-board config lives in `sdkconfig.defaults.<target>` (auto-applied on top of the
 neutral `sdkconfig.defaults`). The live `sdkconfig` is gitignored and regenerated
-per board. **Always build via `./board.sh <s3|poe|nano|ws43|matrix> build`** —
+per board. **Always build via `./board.sh <ws43|nano|poe|matrix> build`** —
 each board needs its own `MMK_BOARD`, target, and build dir / sdkconfig (they'd
 otherwise clobber each other's build); a bare `idf.py build` fails.
 
@@ -80,7 +80,7 @@ firmware (native USB-OTG / TinyUSB), `idf.py flash` may not sync — hold **BOOT
 tap **RESET**, release BOOT, then flash. After the first IDF flash it resets cleanly.
 
 ## Layout
-- [`main/bsp.c`](main/bsp.c) — display + touch + `esp_lvgl_port` bring-up. Carries
+- `main/bsp_<board>.c` (was `main/bsp.c` on the retired 2.8" S3 board) — display + touch + `esp_lvgl_port` bring-up. Carries
   the **exact ILI9341V vendor init** (power/gamma) from the proven Arduino build,
   plus BGR + invert + landscape `swap_xy`.
 - [`main/main.c`](main/main.c) — `app_main`: builds the Stage-1 UI.
