@@ -1,1 +1,4 @@
 58e9af7baafe1eac1f8a96fd0f7c6203e743ed12:firmware-linux-t3/sim/render_main.c:generic-api-key:208
+# The same finding under its pre-rewrite commit id. Remove this line once the release
+# tags have been moved to the rewritten history.
+591a6db29a7cb6c0c6c7d274e9f2924e77ee7185:firmware-linux-t3/sim/render_main.c:generic-api-key:208
