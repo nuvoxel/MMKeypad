@@ -1,10 +1,10 @@
 name,quantity,url,note
 Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3,1,https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm,The reference panel (ws43)
-NuVoxel PoE backbox board,1,https://github.com/nuvoxel/poe-backbox,Plugs onto the panel's 40-pin back header; Rev C. Sold at shop.nuvoxel.com
-Printed case (ws43stack-v21-case),1,,See hardware/enclosure
-Light guide (ws43stack-v21-lightguide),1,,Clear PETG print or 3 mm clear sheet laser cut
+NuVoxel PoE backbox board,1,https://github.com/nuvoxel/poe-backbox,Plugs onto the panel's 40-pin back header. Rev C is the built revision; Rev E is a draft. Sold at shop.nuvoxel.com
+Printed case,1,,ws43stack-v21-revC-case or ws43stack-v21-revE-case to match the board; see hardware/enclosure
+Light guide,1,,ws43stack-v21-revC-lightguide or ws43stack-v21-revE-lightguide to match the board; clear PETG print or 3 mm clear sheet laser cut
 Printed backing plate (ws43stack-v21-backplate),1,,See hardware/enclosure
 Printed wall bracket (ws43stack-v21-bracket),1,,See hardware/enclosure
 M2.5 machine screw,4,,Into the panel's standoffs from the back; length not yet specified
-M2.5 washer 1.0 mm thick,4,,One per standoff between the panel and the backbox board
+M2.5 washer or spacer,4,,One per standoff between the panel and the backbox board; 1.0 mm for Rev C and 1.5 mm for Rev E
 6-32 device screw,2,,Bracket to a US single-gang box

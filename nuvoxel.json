@@ -17,9 +17,16 @@
   "docs": "docs/HARDWARE.md",
   "parts": "hardware/parts.csv",
   "models": [
-    "hardware/enclosure/ws43stack-v21-case.stl",
-    "hardware/enclosure/ws43stack-v21-lightguide.stl",
-    "hardware/enclosure/ws43stack-v21-lightguide.dxf",
+    "hardware/enclosure/ws43stack-v21-revC-case.stl",
+    "hardware/enclosure/ws43stack-v21-revC-case.step",
+    "hardware/enclosure/ws43stack-v21-revC-lightguide.stl",
+    "hardware/enclosure/ws43stack-v21-revC-lightguide.step",
+    "hardware/enclosure/ws43stack-v21-revC-lightguide.dxf",
+    "hardware/enclosure/ws43stack-v21-revE-case.stl",
+    "hardware/enclosure/ws43stack-v21-revE-case.step",
+    "hardware/enclosure/ws43stack-v21-revE-lightguide.stl",
+    "hardware/enclosure/ws43stack-v21-revE-lightguide.step",
+    "hardware/enclosure/ws43stack-v21-revE-lightguide.dxf",
     "hardware/enclosure/ws43stack-v21-backplate.stl",
     "hardware/enclosure/ws43stack-v21-bracket.stl",
     "hardware/reference/waveshare-esp32-p4-touch-lcd-4.3.step",
@@ -39,6 +46,10 @@
     {
       "label": "PoE backbox board (KiCad)",
       "url": "https://github.com/nuvoxel/poe-backbox"
+    },
+    {
+      "label": "Buy the PoE backbox board, assembled",
+      "url": "https://shop.nuvoxel.com/products/nuvoxel-poe-panel-board"
     }
   ],
   "youtube": {

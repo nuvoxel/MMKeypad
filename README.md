@@ -31,10 +31,30 @@ and [`esphome-intercom`](https://github.com/n-IA-hane/esphome-intercom), as well
 | Linux firmware | [`firmware-linux-t3/`](firmware-linux-t3/) | A from-scratch musl/BusyBox Linux + LVGL app for ARM panel hardware, sharing the same UI and protocol code as the ESP build. Includes a **headless simulator** that renders the real UI to PNGs on a desktop. |
 | Keypad driver | [`driver-keypad/`](driver-keypad/) | DriverWorks Lua `.c4z` — multi-proxy: primary `keypad` proxy (now-playing, buttons, LEDs) plus an `intercomproxy` sub-proxy, sharing one device connection. |
 | Intercom driver | [`driver-intercom/`](driver-intercom/) | Standalone intercom endpoint driver. **Requires files from Control4's DriverWorks SDK that are not in this repo** — see [`driver-intercom/README.md`](driver-intercom/README.md). |
-| In-wall enclosure | [`hardware/`](hardware/) | The printed case, light guide, backing plate and wall bracket for the reference panel, with the mechanical reference and header pinout they were designed against. |
+| PoE backbox board | [nuvoxel/poe-backbox](https://github.com/nuvoxel/poe-backbox) (its own repository) | The board behind the wall-mount keypad: PoE power, wired Ethernet and the LED halo, plugged onto the reference panel. KiCad project, fab files, pinout and known issues. |
+| In-wall enclosure | [`hardware/`](hardware/) | The printed case, light guide, backing plate and wall bracket for the wall-mount keypad, for both the **Rev C** and **Rev E** backbox boards, with the mechanical reference and header pinout they were designed against. |
 | Removal tool | [`print/T3_RemovalTool/`](print/T3_RemovalTool/) | A printable (or laser-cut) spudger for releasing a T3 panel from its wall bracket — a service aid. OpenSCAD source plus a generator script. Worked well enough, but probably could use a few tweaks if someone has a real one they can measure.|
 | Supported hardware | [`docs/HARDWARE.md`](docs/HARDWARE.md) | The ESP32 boards the firmware targets, with vendor links, plus some UI screenshots at each panel size. |
 | T3 reference | [`reference/t3-control4/`](reference/t3-control4/) | Full teardown of the Control4 T3 touch panel — SoC, audio, display, camera, the two variants, and how to run our firmware on one you own. |
+
+## The wall-mount keypad
+
+The reference build is a 4.3" portrait touch panel that mounts over a US
+single-gang box and runs on one network cable:
+
+1. a Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 (the `ws43` board);
+2. the [NuVoxel PoE backbox board](https://github.com/nuvoxel/poe-backbox) on
+   its back header. Build it from that repository, or
+   [buy it assembled](https://shop.nuvoxel.com/products/nuvoxel-poe-panel-board);
+3. the enclosure in [`hardware/`](hardware/). Pick the files for your board:
+   Rev C is the one that has been built; Rev E is a draft, and so are its parts;
+4. the `ws43` firmware and the keypad driver from the
+   [latest release](https://github.com/nuvoxel/MMKeypad/releases/latest). The
+   same firmware image is meant for both boards, because Rev E keeps Rev C's pins.
+
+The panel also works without the backbox board, on USB power and Wi-Fi.
+
+![The enclosure for each board revision, exploded and seen from the back](docs/img/enclosure-revC-revE.png)
 
 ## Documentation
 
@@ -169,7 +189,7 @@ redistribute:
   those from a unit you own.
 - **The PoE backbox board's design files.** They are in their own repository,
   [nuvoxel/poe-backbox](https://github.com/nuvoxel/poe-backbox). The enclosure
-  and the mechanical reference are in [`hardware/`](hardware/).
+  for it and the mechanical reference are in [`hardware/`](hardware/).
 - **Our Director access details.** The RE notes reference an internal helper for
   driving a Director over SOAP and SSH. What was sent and what came back is
   documented; how we reach that particular box is not.

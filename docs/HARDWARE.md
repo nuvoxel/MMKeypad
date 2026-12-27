@@ -9,9 +9,10 @@ single source of truth.
 
 ## ESP32 boards (native ESP-IDF firmware)
 
-These are all commodity boards you can buy today. Nothing here is custom — the
-project ships no PCB. Pick the one that matches how you want to mount and power
-the unit.
+These are all commodity boards you can buy today, and the firmware needs nothing
+else. Pick the one that matches how you want to mount and power the unit. The one
+custom board is optional: the [PoE backbox board](#poe-backbox-board-for-ws43)
+for `ws43`, below.
 
 | `board.sh` | Board | SoC | Network | Display | Audio | Buy |
 |------------|-------|-----|---------|---------|-------|-----|
@@ -34,6 +35,24 @@ Notes:
 - **`matrix`** reuses the whole now-playing pipeline but paints the cover art onto
   a 64×64 HUB75 LED matrix instead of an LCD — no touch, no audio. See
   [`firmware-idf/BOARD-s3_matrix.md`](../firmware-idf/BOARD-s3_matrix.md).
+
+### PoE backbox board (for `ws43`)
+
+The [NuVoxel PoE backbox board](https://github.com/nuvoxel/poe-backbox) plugs onto
+the `ws43` panel's 40-pin back header and adds PoE power, wired Ethernet and the
+24-LED halo, so the keypad mounts in a wall on one network cable. Its KiCad files,
+pinout and known issues are in that repository; it is also
+[sold assembled](https://shop.nuvoxel.com/products/nuvoxel-poe-panel-board).
+
+| Revision | State | Enclosure |
+|---|---|---|
+| Rev C | Built and in use. Read its [known issues](https://github.com/nuvoxel/poe-backbox/blob/main/docs/KNOWN-ISSUES.md) first | [`hardware/enclosure/`](../hardware/enclosure/), files named `revC` |
+| Rev D | Never made | none |
+| Rev E | Draft design, not made yet ([plan](https://github.com/nuvoxel/poe-backbox/pull/3)) | same folder, files named `revE` (draft) |
+
+The regular `ws43` image runs with or without the board: it uses Ethernet when it
+finds the board and Wi-Fi when it does not. Use release 2026.09.03 or later on a
+wired Rev C board.
 
 The `matrix` target needs a plain ESP32-S3-WROOM-1 N16R8 devkit (16 MB flash /
 8 MB PSRAM) — **not** the lcdwiki keypad board — plus any HUB75 64×64 panel and

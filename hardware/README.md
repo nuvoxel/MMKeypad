@@ -11,13 +11,34 @@ ESP32-P4-WIFI6-Touch-LCD-4.3 with NuVoxel's
 enclosure, in that repository) and the NuVoxel Shelf. This folder holds only
 what is specific to putting it in a wall.
 
+![The enclosure for each board revision, exploded and seen from the back](../docs/img/enclosure-revC-revE.png)
+
+## Which files do I need?
+
+The revision is printed on the backbox board. Print one of each part:
+
+| Part | Rev C board | Rev E board (**draft**) |
+|---|---|---|
+| Case | `ws43stack-v21-revC-case` | `ws43stack-v21-revE-case` |
+| Light guide | `ws43stack-v21-revC-lightguide` | `ws43stack-v21-revE-lightguide` |
+| Backing plate | `ws43stack-v21-backplate` | the same file |
+| Wall bracket | `ws43stack-v21-bracket` | the same file |
+| Washer on each standoff, between the boards | 1.0 mm | 1.5 mm |
+
+**Do not print the Rev E parts for use yet.** No Rev E board has been made, and
+these parts have been checked only on the computer, against the
+[Rev E draft](https://github.com/nuvoxel/poe-backbox/pull/3) of
+2026-12-27. If that draft changes, they may have to change too.
+
 ## What is here
 
 | Path | What it is |
 |---|---|
-| [`enclosure/`](enclosure/) | The in-wall enclosure, revision v21: four parts as STL, and the light guide as DXF for laser cutting. |
+| [`enclosure/`](enclosure/) | The in-wall enclosure, revision v21, for Rev C and Rev E boards: every part as STL, the case and light guide also as STEP, and the light guide as DXF for laser cutting. |
+| [`enclosure/ws43stack.py`](enclosure/ws43stack.py) | The case and light guide as a parametric [CadQuery](https://cadquery.readthedocs.io/) script. Change a dimension and run it to get new files. |
 | [`reference/waveshare-esp32-p4-touch-lcd-4.3.step`](reference/waveshare-esp32-p4-touch-lcd-4.3.step) | A STEP model of the Waveshare panel. NuVoxel modelled it from the board because Waveshare does not publish one; it is not a Waveshare file. Check it against your own board before you rely on it. |
 | [`reference/poe-backbox-revC-outline.dxf`](reference/poe-backbox-revC-outline.dxf) | The outline of the PoE backbox board, Rev C (102.5 × 64.0 mm). |
+| [`reference/poe-backbox-revE-outline.dxf`](reference/poe-backbox-revE-outline.dxf) | The outline of the Rev E draft (102.5 × 60.0 mm). |
 | [`reference/WS43-MECHANICAL.md`](reference/WS43-MECHANICAL.md) | Measured dimensions of the back of the panel: outline, standoffs, header, and what sticks up. |
 | [`reference/WS43-J3-PINOUT.md`](reference/WS43-J3-PINOUT.md) | The panel's 40-pin back header, pin by pin, and which pins the backbox board uses. |
 | [`parts.csv`](parts.csv) | The parts list. |
@@ -30,12 +51,25 @@ because the keypad, the Panel and the Shelf all use it.
 
 | File | Qty | Size (mm) | How it is made |
 |---|---|---|---|
-| `ws43stack-v21-case.stl` | 1 | 73.60 × 121.20 × 14.29 | Printed. The bezel and side wall around the stack. |
-| `ws43stack-v21-lightguide.stl` / `.dxf` | 1 | 73.60 × 121.20 × 3.00 | Clear. Printed in clear PETG for fit samples; flat, so it can be laser cut from 3 mm clear sheet. |
+| `ws43stack-v21-revC-case` | 1 | 73.60 × 121.20 × 14.29 | Printed. The bezel and side wall around the stack. |
+| `ws43stack-v21-revE-case` | 1 | 73.60 × 121.20 × 14.79 | The same for Rev E: 0.5 mm deeper, for the larger gap between the boards. |
+| `ws43stack-v21-revC-lightguide`, `ws43stack-v21-revE-lightguide` | 1 | 73.60 × 121.20 × 3.00 | Clear. Printed in clear PETG for fit samples; flat, so it can be laser cut from 3 mm clear sheet. |
 | `ws43stack-v21-backplate.stl` | 1 | 70.00 × 117.60 × 2.00 | Printed. The backing plate that the panel's standoff screws pass through. |
 | `ws43stack-v21-bracket.stl` | 1 | 73.10 × 120.70 × 4.00 | Printed. Screws to a US single-gang box and snaps over the backing plate. |
 
 Sizes are the bounding boxes of the files. The panel runs portrait.
+
+The outside is the same for both boards, so the same bracket and backing plate
+fit. What differs on Rev E: the case is 0.5 mm deeper, it loses the pocket that
+made room for Rev C's wider board, and the light guide's window is 2.3 mm
+narrower on the 40-pin side, because that row of LEDs moved in with the board
+edge. The backing plate has two openings that Rev E does not use.
+
+In the original v21 exports (the Rev C light guide STL, the backing plate and,
+for Rev E, the bracket) the parts do not line up when you load them together.
+Move the Rev C light guide and the backing plate 1.0 mm back (−Z). For Rev E,
+move the backing plate 1.5 mm and the bracket 0.5 mm back. Each part is right on
+its own, so this does not matter for printing.
 
 ## How it goes together
 
@@ -52,19 +86,27 @@ Sizes are the bounding boxes of the files. The panel runs portrait.
   centres, the US single-gang device spacing. It snaps over the backing plate
   with a rim bead, and there is a 10 mm pry gap on the bottom edge for getting
   it off again.
-- **Board-to-board gap.** The design assumes a 1.0 mm washer on each standoff,
-  between the panel and the backbox board, for a 5.45 mm gap.
+- **Board-to-board gap.** On Rev C, a 1.0 mm washer on each standoff, between the
+  panel and the backbox board, gives a 5.45 mm gap. On Rev E the spacer is
+  1.5 mm, for 5.6 to 5.95 mm depending on the standoffs.
 
-The case is sized for the Rev C backbox board at its full 64.0 mm width. The
-Rev D files in the board's repository are 1.7 mm narrower and were never
-fabricated.
+The Rev C case takes the board at its full 64.0 mm width. Rev D, the 62.3 mm
+version in the board's repository, was never fabricated and has no enclosure
+files of its own.
 
 ## Status
 
-This is revision v21 of a design that is still being fitted. The models were
+**Rev C:** revision v21 of a design that is still being fitted. The models were
 checked against measured boards, but treat the first print as a fit sample:
 print the light guide in clear PETG before cutting one. If a dimension is off
-on your parts, open an issue with what you measured.
+on your parts, open an issue with what you measured. In the model, one corner of
+the J7 pin header comes within the rounded corner of the bracket's opening by
+under 1 mm; file that corner back if it touches.
+
+**Rev E:** a draft for a board that does not exist yet. Every part on the board's
+back was checked against the four enclosure parts at gaps of 5.6 and 5.95 mm, and
+none touched. Part heights came from datasheets and models, and were estimated for
+some small parts. Nothing has been printed.
 
 ## Backbox board, Rev C: read the known issues
 
