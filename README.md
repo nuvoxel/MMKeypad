@@ -167,9 +167,9 @@ redistribute:
   [`reference/control4/`](reference/control4/)), but the extracted Control4
   firmware images, APKs, and `/system` contents are not redistributed — supply
   those from a unit you own.
-- **The PoE backbox board's design files.** The enclosure and the mechanical
-  reference for the board are in [`hardware/`](hardware/); its schematic and
-  layout are not.
+- **The PoE backbox board's design files.** They are in their own repository,
+  [nuvoxel/poe-backbox](https://github.com/nuvoxel/poe-backbox). The enclosure
+  and the mechanical reference are in [`hardware/`](hardware/).
 - **Our Director access details.** The RE notes reference an internal helper for
   driving a Director over SOAP and SSH. What was sent and what came back is
   documented; how we reach that particular box is not.
