@@ -34,6 +34,8 @@ distributing GPL/LGPL components and must meet those obligations.
   BusyBox                    GPL-2.0        firmware-linux-t3/tools/build-busybox.sh
   Dropbear SSH               MIT-style      firmware-linux-t3/tools/
   wpa_supplicant             BSD-3-Clause   firmware-linux-t3/tools/build-wpa.sh
+  libnl-tiny                 LGPL-2.1       firmware-linux-t3/tools/build-wpa.sh
+  e2fsprogs (e2fsck)         GPL-2.0, LGPL-2.0  firmware-linux-t3/tools/build-e2fsck.sh
   libre / baresip (SIP)      BSD-3-Clause   firmware-linux-t3/tools/build-libre.sh
   Zig (as the cross-compiler) MIT           firmware-linux-t3/toolchain/
 

@@ -178,6 +178,13 @@ redistribute:
 
 Every push and pull request runs gitleaks and detect-secrets over the repository, and trivy for known-vulnerable dependencies (`.github/workflows/security.yml`). Run the same secret checks before each commit with `pre-commit install` (see `.pre-commit-config.yaml`). Known false positives, such as the test keys, are listed in `.gitleaksignore` and `.secrets.baseline`.
 
+## Community
+
+- Questions and help with a build: [Discussions](https://github.com/nuvoxel/MMKeypad/discussions)
+- Chat: the [NuVoxel Discord](https://discord.gg/w3x7DFJuhD)
+- The project's page, with the parts list and the enclosure: [nuvoxel.com/builds/keypad](https://nuvoxel.com/builds/keypad)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md)
+
 ## Licensing
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the
@@ -191,6 +198,12 @@ Note that some components the build *fetches* are copyleft. In particular, a
 built Linux image contains **BusyBox (GPL-2.0)**; distributing that image carries
 GPL source-availability obligations that are yours to meet, not this project's.
 See [NOTICE](NOTICE).
+
+The T3 file attached to this project's releases (`mmk-t3-<version>.tar`) is not
+such an image. It holds this project's app, its init overlay and a small
+`meta.json`, and nothing else (`make bundle` in
+[`firmware-linux-t3/Makefile`](firmware-linux-t3/Makefile)); it carries no
+BusyBox and no kernel.
 
 Contributions are accepted under the same license (Apache 2.0 §5).
 
