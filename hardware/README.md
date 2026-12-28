@@ -18,7 +18,7 @@ what is specific to putting it in a wall.
 To tell the boards apart: Rev C is 64 mm wide and has a USB-C connector in the
 middle; Rev E is 60 mm wide and has none. Print one of each part:
 
-| Part | Rev C board | Rev E board (**draft**) |
+| Part | Rev C board | Rev E board |
 |---|---|---|
 | Case | `ws43stack-v21-revC-case` | `ws43stack-v21-revE-case` |
 | Light guide | `ws43stack-v21-revC-lightguide` | `ws43stack-v21-revE-lightguide` |
@@ -26,10 +26,9 @@ middle; Rev E is 60 mm wide and has none. Print one of each part:
 | Wall bracket | `ws43stack-v21-bracket` | the same file |
 | Washer on each standoff, between the boards | 1.0 mm | 1.5 mm |
 
-**Do not print the Rev E parts for use yet.** No Rev E board has been made, and
-these parts have been checked only on the computer, against the
-[Rev E draft](https://github.com/nuvoxel/poe-backbox/blob/main/docs/REV-E.md) of
-2026-12-27. If that draft changes, they may have to change too.
+The [Rev E board](https://github.com/nuvoxel/poe-backbox/blob/main/docs/REV-E.md)
+has not been ordered yet, so its parts have been checked only on the computer.
+Treat a first print as a fit sample.
 
 ## What is here
 
@@ -39,7 +38,7 @@ these parts have been checked only on the computer, against the
 | [`enclosure/ws43stack.py`](enclosure/ws43stack.py) | The case and light guide as a parametric [CadQuery](https://cadquery.readthedocs.io/) script. Change a dimension and run it to get new files. |
 | [`reference/waveshare-esp32-p4-touch-lcd-4.3.step`](reference/waveshare-esp32-p4-touch-lcd-4.3.step) | A STEP model of the Waveshare panel. NuVoxel modelled it from the board because Waveshare does not publish one; it is not a Waveshare file. Check it against your own board before you rely on it. |
 | [`reference/poe-backbox-revC-outline.dxf`](reference/poe-backbox-revC-outline.dxf) | The outline of the PoE backbox board, Rev C (102.5 × 64.0 mm). |
-| [`reference/poe-backbox-revE-outline.dxf`](reference/poe-backbox-revE-outline.dxf) | The outline of the Rev E draft (102.5 × 60.0 mm). |
+| [`reference/poe-backbox-revE-outline.dxf`](reference/poe-backbox-revE-outline.dxf) | The outline of the Rev E board (102.5 × 60.0 mm). |
 | [`reference/WS43-MECHANICAL.md`](reference/WS43-MECHANICAL.md) | Measured dimensions of the back of the panel: outline, standoffs, header, and what sticks up. |
 | [`reference/WS43-J3-PINOUT.md`](reference/WS43-J3-PINOUT.md) | The panel's 40-pin back header, pin by pin, and which pins the backbox board uses. |
 | [`parts.csv`](parts.csv) | The parts list. |
@@ -91,9 +90,7 @@ its own, so this does not matter for printing.
   panel and the backbox board, gives a 5.45 mm gap. On Rev E the spacer is
   1.5 mm, for 5.6 to 5.95 mm depending on the standoffs.
 
-The Rev C case takes the board at its full 64.0 mm width. Rev D, the 62.3 mm
-version, was never fabricated and has no enclosure
-files of its own.
+The Rev C case takes the board at its full 64.0 mm width.
 
 ## Status
 
@@ -104,7 +101,7 @@ on your parts, open an issue with what you measured. In the model, one corner of
 the J7 pin header comes within the rounded corner of the bracket's opening by
 under 1 mm; file that corner back if it touches.
 
-**Rev E:** a draft for a board that does not exist yet. Every part on the board's
+**Rev E:** made for a board that has not been ordered yet. Every part on the board's
 back was checked against the four enclosure parts at gaps of 5.6 and 5.95 mm, and
 none touched. Part heights came from datasheets and models, and were estimated for
 some small parts. Nothing has been printed.
