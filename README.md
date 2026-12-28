@@ -14,8 +14,9 @@ boards and a full Control4 T3 panel teardown), the design notes behind the
 decisions, and the Control4 reverse-engineering. All online service calls are removed. 
 Licensed under the **Apache License 2.0** — see [Licensing](#licensing).
 
-**Project page:** [nuvoxel.com/builds/keypad](https://nuvoxel.com/builds/keypad) — the
-build's home on NuVoxel, with its discussion thread. Questions and build logs go in
+**Project page:** [MMKeypad on NuVoxel](https://nuvoxel.com/projects/mmkeypad-in-wall-touchscreen-keypad-for-control4) — the
+parts list, print files and build steps, checked against your own workshop when you
+sign in. Questions and build logs go in
 [Discussions](https://github.com/nuvoxel/MMKeypad/discussions); see
 [CONTRIBUTING.md](CONTRIBUTING.md) to help out and [SECURITY.md](SECURITY.md) to
 report a vulnerability.
@@ -202,7 +203,7 @@ Every push and pull request runs gitleaks and detect-secrets over the repository
 
 - Questions and help with a build: [Discussions](https://github.com/nuvoxel/MMKeypad/discussions)
 - Chat: the [NuVoxel Discord](https://discord.gg/w3x7DFJuhD)
-- The project's page, with the parts list and the enclosure: [nuvoxel.com/builds/keypad](https://nuvoxel.com/builds/keypad)
+- The project's page, with the parts list and the enclosure: [MMKeypad on NuVoxel](https://nuvoxel.com/projects/mmkeypad-in-wall-touchscreen-keypad-for-control4)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md)
 
 ## Licensing

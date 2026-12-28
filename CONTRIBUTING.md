@@ -9,8 +9,8 @@ Everyone taking part is expected to follow the
 ## Where things go
 
 - **Questions, build logs, ideas** — [Discussions](https://github.com/nuvoxel/MMKeypad/discussions).
-  The project page at [nuvoxel.com/builds/keypad](https://nuvoxel.com/builds/keypad)
-  shows the same thread.
+  Questions about building one can also go on the project's page,
+  [MMKeypad on NuVoxel](https://nuvoxel.com/projects/mmkeypad-in-wall-touchscreen-keypad-for-control4).
 - **Bugs** — [Issues](https://github.com/nuvoxel/MMKeypad/issues). Say which board
   (`ws43`, `nano`, `poe`, `matrix`, or T3), the firmware and driver versions, and
   your Control4 OS version.
