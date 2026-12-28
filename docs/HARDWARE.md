@@ -47,8 +47,7 @@ pinout and known issues are in that repository; it is also
 | Revision | State | Enclosure |
 |---|---|---|
 | Rev C | Built and in use. Read its [known issues](https://github.com/nuvoxel/poe-backbox/blob/main/docs/KNOWN-ISSUES.md) first | [`hardware/enclosure/`](../hardware/enclosure/), files named `revC` |
-| Rev D | Never made | none |
-| Rev E | Draft design, not made yet ([plan](https://github.com/nuvoxel/poe-backbox/blob/main/docs/REV-E.md)) | same folder, files named `revE` (draft) |
+| Rev E | Ready to order, not ordered yet ([what changed](https://github.com/nuvoxel/poe-backbox/blob/main/docs/REV-E.md)) | same folder, files named `revE` |
 
 The regular `ws43` image runs with or without the board: it uses Ethernet when it
 finds the board and Wi-Fi when it does not. Use release 2026.09.03 or later on a

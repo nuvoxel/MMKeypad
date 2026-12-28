@@ -48,7 +48,7 @@ single-gang box and runs on one network cable:
    its back header. Build it from that repository, or
    [buy it assembled](https://shop.nuvoxel.com/products/nuvoxel-poe-panel-board);
 3. the enclosure in [`hardware/`](hardware/). Pick the files for your board:
-   Rev C is the one that has been built; Rev E is a draft, and so are its parts;
+   Rev C is built and in use; Rev E is ready to order but not ordered yet;
 4. the `ws43` firmware and the keypad driver from the
    [latest release](https://github.com/nuvoxel/MMKeypad/releases/latest). The
    same firmware image is meant for both boards, because Rev E keeps Rev C's pins.
