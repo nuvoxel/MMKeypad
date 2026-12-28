@@ -73,6 +73,12 @@ its own, so this does not matter for printing.
 
 ## How it goes together
 
+The backbox board plugs onto the 40-pin header on the back of the panel. Unplug
+the USB and network cables before you fit or remove it; the panel in this photo
+still has its USB cable in.
+
+![A Rev C backbox board being lined up with the panel's 40-pin header](../docs/img/backbox-plugging-in.jpg)
+
 - **One set of screws clamps everything.** The panel has four M2.5 tapped
   standoffs on its back, on a 92.0 × 50.0 mm rectangle. Screws go in from the
   back, through the backing plate and the window in the light guide, into those

@@ -13,7 +13,7 @@
     "lvgl",
     "intercom"
   ],
-  "image": "docs/img/keypad-overview.png",
+  "image": "docs/img/keypad-on-wall.jpg",
   "docs": "docs/HARDWARE.md",
   "parts": "hardware/parts.csv",
   "models": [
