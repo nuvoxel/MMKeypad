@@ -26,7 +26,7 @@ Notes:
 - **`ws43`** is the **reference panel** — a 4.3" portrait touch unit on the
   ESP32-P4, with Wi-Fi 6 through the onboard ESP32-C6 (`esp_hosted`) and the
   ES8311 + ES7210 dual-mic + hardware-AEC audio path. Best starting point, and
-  the most complete intercom keypad.
+  the most complete intercom keypad. [What its back looks like](img/ws43-back.jpg).
 - **`nano`** is the large 10.1" panel — the same P4 dual-mic + AEC audio, wired
   (PoE) with Wi-Fi also available.
 - **`poe`** is a headless wired node — no display, just the protocol server, SDDP
@@ -65,6 +65,8 @@ UI and protocol code as the ESP boards on a from-scratch musl/Linux userspace.
 This is second-life use of hardware you already own — see
 [`reference/t3-control4/`](../reference/t3-control4/) for the full teardown,
 the two panel variants, the access method, and how to build/flash a unit.
+
+![A Control4 T3 panel on a kitchen wall, running MMKeypad](img/t3-kitchen.jpg)
 
 ## What the UI looks like
 

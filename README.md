@@ -1,5 +1,7 @@
 # MMKeypad
 
+![The keypad mounted on a wall, with its halo lit](docs/img/keypad-on-wall.jpg)
+
 A touchscreen **now-playing display, media controller, and SIP intercom
 endpoint for Control4**, running on off-the-shelf ESP32 and ARM touch panels.
 Shows what's playing in a selected room with cover art, provides transport /
@@ -54,6 +56,10 @@ single-gang box and runs on one network cable:
    same firmware image is meant for both boards, because Rev E keeps Rev C's pins.
 
 The panel also works without the backbox board, on USB power and Wi-Fi.
+
+| Rev C board on the back of the panel | The finished keypad |
+|---|---|
+| ![The Rev C backbox board plugged onto the panel, with its side lights on](docs/img/backbox-on-panel.jpg) | ![The keypad on a wall, showing a room's home screen](docs/img/keypad-wall-front.jpg) |
 
 ![The enclosure for each board revision, exploded and seen from the back](docs/img/enclosure-revC-revE.png)
 
